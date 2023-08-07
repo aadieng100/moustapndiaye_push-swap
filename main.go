@@ -6,6 +6,6 @@ import (
 )
 
 func main() {
-	tab := []int{1, 2, 3, 5}
+	tab := Tools.ParseNumbers()
 	fmt.Println(Tools.IsOrderer(tab))
 }
