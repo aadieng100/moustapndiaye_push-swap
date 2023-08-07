@@ -40,15 +40,48 @@ func ParseNumbers() []int {
 	} else if len(tab) == 1 {
 		os.Exit(0)
 	}
+	for i := 0; i < len(tab); i++ {
+		for j := i + 1; j < len(tab); j++ {
+			if tab[i] == tab[j] {
+				fmt.Println("All numbers must be different")
+				os.Exit(0)
+			}
+		}
+	}
 	return tab
 }
 
 type Operation struct {
 }
 
-func DoTheWord(tab []int) []int {
-	for !IsOrderer(tab) {
+func DoThePushSwap(tab []int) []int {
+	res := ""
+	tab2 := []int{}
+	/* for !IsOrderer(tab) {
+		id := mintab(tab)
+		for {
+			if id>len(tab){
 
-	}
+			}
+			if id == 0 {
+				tab2 = append(tab2, id)
+				break
+			}
+		}
+	} */
 	return tab
+}
+
+func mintab(tab []int) int {
+	if len(tab) == 0 {
+		os.Exit(0)
+	}
+	min := tab[0]
+	id := 0
+	for i, n := range tab {
+		if n < min {
+			id = i
+		}
+	}
+	return id
 }
