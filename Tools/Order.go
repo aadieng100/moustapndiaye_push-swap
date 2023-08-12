@@ -2,6 +2,7 @@ package Tools
 
 import (
 	"fmt"
+	"io"
 	"os"
 	"strconv"
 	"strings"
@@ -51,12 +52,9 @@ func ParseNumbers() []int {
 	return tab
 }
 
-type Operation struct {
-}
-
 func DoThePushSwap(tab []int) []int {
-	res := ""
-	tab2 := []int{}
+	/* res := ""
+	optab:=[]string{} */
 	/* for !IsOrderer(tab) {
 		id := mintab(tab)
 		for {
@@ -70,6 +68,40 @@ func DoThePushSwap(tab []int) []int {
 		}
 	} */
 	return tab
+}
+
+func DotheChecker() {
+	input, _ := io.ReadAll(os.Stdin)
+	str := string(input)
+	tab := strings.Split(str, " ")
+	if len(str) == 0 || len(tab) == 0 {
+		PersoError("No value entred")
+	}
+	Operations := []string{"pa", "pa", "sa", "sb", "ss", "ra", "rb", "rr", "rra", "rrb", "rrr"}
+	for _, v := range tab {
+		if !TabContains(Operations, v) {
+			PersoError("Unknown operation detected")
+		}
+	}
+
+}
+
+func PA(tab []int) []int {
+	return tab
+}
+
+func TabContains(tab []string, s string) bool {
+	for _, mot := range tab {
+		if s == mot {
+			return true
+		}
+	}
+	return false
+}
+
+func PersoError(s string) {
+	fmt.Println(s)
+	os.Exit(0)
 }
 
 func mintab(tab []int) int {
